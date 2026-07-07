@@ -1,0 +1,36 @@
+= relaton-iala
+
+Relaton flavor for the International Organization for Marine Aids to
+Navigation (IALA).
+
+Provides `Relaton::Iala::Ext` and `Relaton::Iala::Item` subclasses so
+IALA-specific bibliographic fields round-trip natively through YAML and
+XML without per-repo merge hacks.
+
+== Fields
+
+On top of `Relaton::Bib::Ext`, `Relaton::Iala::Ext` adds:
+
+* `urn` — the MRN URN printed on cover pages (`urn:mrn:iala:pub:s1070:ed2.0`)
+* `webpage` — the human-facing landing-page URL on iala.int
+* `committee` — the authoring committee abbreviation (`ARM`, `ENG`, `DTEC`, `VTS`)
+* `normative` — Normative/Informative classification from the catalogue
+* `supersedes` — list of docids this publication obsoletes
+
+== Installation
+
+Add to your Gemfile:
+
+  gem "relaton-iala"
+
+== Usage
+
+  require "relaton/iala"
+  item = Relaton::Iala::Item.from_yaml(File.read("data/s1070.yaml"))
+  item.ext.urn        # => "urn:mrn:iala:pub:s1070:ed2.0"
+  item.ext.committee  # => "DTEC"
+  item.to_yaml        # round-trips cleanly with IALA ext fields
+
+== License
+
+BSD-2-Clause.
